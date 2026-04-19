@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "openbureau"
+version = "0.1.0"
+description = "AI agent for government bureaucracy — Hermes plugin"
+readme = "README.md"
+license = { text = "AGPL-3.0" }
+requires-python = ">=3.12"
+authors = [
+    { name = "Juanes Figueroa", email = "juanes@example.com" },
+]
+keywords = ["ai", "agent", "bureaucracy", "government", "automation", "hermes"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: GNU Affero General Public License v3",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "browser-use>=0.1.0",
+    "playwright>=1.40",
+    "pymupdf>=1.23",
+    "pdfplumber>=0.10",
+    "reportlab>=4.0",
+    "python-docx>=1.1",
+    "aiohttp>=3.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.3",
+    "mypy>=1.8",
+]
+
+[project.urls]
+Homepage = "https://github.com/juancrfig/OpenBureau"
+Repository = "https://github.com/juancrfig/OpenBureau"
+Issues = "https://github.com/juancrfig/OpenBureau/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["openbureau"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true

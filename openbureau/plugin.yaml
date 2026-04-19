@@ -1,0 +1,35 @@
+name: openbureau
+version: 0.1.0
+description: AI agent for government and civic bureaucracy automation.
+author: Juanes Figueroa
+license: AGPL-3.0
+entrypoint: openbureau:register
+type: general
+tools:
+  - name: issue_rut
+    description: Issue the Colombian RUT (Registro Único Tributario) via DIAN.
+    parameters:
+      - name: full_name
+        type: string
+        required: true
+      - name: document_number
+        type: string
+        required: true
+      - name: document_type
+        type: string
+        required: false
+        default: CC
+  - name: get_dian_certificate
+    description: Download a tax-status certificate from DIAN.
+    parameters:
+      - name: rut_number
+        type: string
+        required: true
+      - name: certificate_type
+        type: string
+        required: false
+        default: "responsabilidades"
+slash_commands:
+  - name: /rut
+    description: Start the RUT issuance flow.
+    handler: openbureau.tools:handle_rut_command
